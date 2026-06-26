@@ -1,0 +1,173 @@
+---
+// HowItWorks component - explains the user journey for lowkey
+---
+
+<section class="how-it-works" id="how-it-works">
+	<div class="container">
+		<div class="hiw-header">
+			<h2 class="hiw-title text-center text-balance">
+				How lowkey works
+			</h2>
+			<p class="hiw-subtitle text-center text-balance">
+				Three simple steps to become the thoughtful partner you already are.
+			</p>
+		</div>
+
+		<div class="hiw-steps">
+			<div class="hiw-step">
+				<div class="hiw-step-number">1</div>
+				<div class="hiw-step-content">
+					<h3 class="hiw-step-title">Create your profile</h3>
+					<p class="hiw-step-description">
+						Tell lowkey about your partner — their name, love language, interests, and the little details that make your relationship yours. Takes less than two minutes.
+					</p>
+				</div>
+			</div>
+
+			<div class="hiw-step">
+				<div class="hiw-step-number">2</div>
+				<div class="hiw-step-content">
+					<h3 class="hiw-step-title">Receive personal nudges</h3>
+					<p class="hiw-step-description">
+						Get gentle, timely suggestions throughout your day — a text to send, a note to leave, a question to ask. Each one is tailored to your partner's personality and your shared context.
+					</p>
+				</div>
+			</div>
+
+			<div class="hiw-step">
+				<div class="hiw-step-number">3</div>
+				<div class="hiw-step-content">
+					<h3 class="hiw-step-title">Show up, naturally</h3>
+					<p class="hiw-step-description">
+						Act on what resonates — or skip it. There's no pressure, no streaks, no guilt. Just quiet reminders that help you build the habit of showing up, one small gesture at a time.
+					</p>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<style>
+	.how-it-works {
+		padding: 6rem 0;
+		background-color: var(--color-surface);
+	}
+
+	.hiw-header {
+		text-align: center;
+		margin-bottom: 4rem;
+		max-width: 600px;
+		margin-left: auto;
+		margin-right: auto;
+	}
+
+	.hiw-title {
+		font-size: 2.5rem;
+		font-weight: 600;
+		margin-bottom: 1rem;
+		color: var(--color-text);
+	}
+
+	.hiw-subtitle {
+		font-size: 1.25rem;
+		color: var(--color-text-light);
+	}
+
+	.hiw-steps {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 2.5rem;
+		max-width: 1000px;
+		margin: 0 auto;
+	}
+
+	.hiw-step {
+		text-align: center;
+		padding: 2rem 1.5rem;
+		position: relative;
+	}
+
+	.hiw-step-number {
+		width: 56px;
+		height: 56px;
+		border-radius: 50%;
+		background: var(--gradient-icon);
+		color: white;
+		font-size: 1.5rem;
+		font-weight: 600;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		margin: 0 auto 1.5rem;
+	}
+
+	.hiw-step:not(:last-child)::after {
+		content: '';
+		position: absolute;
+		top: 44px;
+		right: -1.25rem;
+		width: calc(100% - 56px);
+		height: 2px;
+		background: repeating-linear-gradient(
+			to right,
+			var(--color-border-focus) 0,
+			var(--color-border-focus) 6px,
+			transparent 6px,
+			transparent 12px
+		);
+	}
+
+	.hiw-step-title {
+		font-size: 1.25rem;
+		font-weight: 600;
+		margin-bottom: 0.75rem;
+		color: var(--color-text);
+	}
+
+	.hiw-step-description {
+		color: var(--color-text-light);
+		line-height: 1.6;
+		font-size: 1rem;
+	}
+
+	@media (max-width: var(--breakpoint-mobile)) {
+		.how-it-works {
+			padding: 4rem 0;
+		}
+
+		.hiw-title {
+			font-size: 2rem;
+		}
+
+		.hiw-subtitle {
+			font-size: 1.1rem;
+		}
+
+		.hiw-steps {
+			grid-template-columns: 1fr;
+			gap: 1rem;
+			max-width: 400px;
+		}
+
+		.hiw-step:not(:last-child)::after {
+			content: '';
+			position: absolute;
+			top: 56px;
+			left: 50%;
+			transform: translateX(-50%);
+			width: 2px;
+			height: calc(100% - 56px + 2rem);
+			background: repeating-linear-gradient(
+				to bottom,
+				var(--color-border-focus) 0,
+				var(--color-border-focus) 6px,
+				transparent 6px,
+				transparent 12px
+			);
+		}
+
+		.hiw-step-number {
+			margin-bottom: 1rem;
+		}
+	}
+</style>

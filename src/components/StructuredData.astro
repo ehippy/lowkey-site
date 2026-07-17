@@ -1,0 +1,49 @@
+---
+// JSON-LD structured data for SEO
+// Provides search engines with semantic understanding of the page
+
+const SITE_URL = 'https://getlowkey.app';
+const OG_IMAGE = `${SITE_URL}/lowkey_logo.png`;
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'lowkey - Fun, consistent reminders to show up in your relationships',
+  description = 'Fun, consistent, personalized nudges to help you be more thoughtful in your relationship. Small gestures, big impact.',
+} = Astro.props;
+
+// Build JSON-LD as an Astro raw string to avoid double-escaping
+const jsonLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'lowkey',
+  description,
+  url: SITE_URL,
+  image: OG_IMAGE,
+  applicationCategory: 'LifestyleApplication',
+  operatingSystem: 'iOS',
+  offers: {
+    '@type': 'Offer',
+    price: '0',
+    priceCurrency: 'USD',
+  },
+  featureList: [
+    'Personalized daily reminders',
+    'Love language integration',
+    'Smart scheduling',
+    'Privacy-first approach',
+    'Reflection journal',
+  ],
+  publisher: {
+    '@type': 'Person',
+    name: 'Patrick McDavid',
+  },
+});
+---
+
+<div:head>
+  <script type="application/ld+json" set:html={jsonLd}></script>
+</div:head>

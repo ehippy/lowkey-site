@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import Header from '../components/Header.astro';
+import StructuredData from '../components/StructuredData.astro';
 import lowkeyLogo from '../assets/lowkey_logo.png';
 
 export interface Props {
@@ -8,7 +9,7 @@ export interface Props {
 	description?: string;
 }
 
-const { 
+const {
 	title = "lowkey - Fun, consistent reminders to show up in your relationships",
 	description = "Fun, consistent, personalized nudges to help you be more thoughtful in your relationship. Small gestures, big impact."
 } = Astro.props;
@@ -31,6 +32,7 @@ const {
 		<link rel="preconnect" href="https://fonts.googleapis.com">
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 		<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+		<StructuredData title={title} description={description} />
 	</head>
 	<body>
 		<Header />
